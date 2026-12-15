@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Маменька, сдавай! — карточный спор за корону</title><meta name="theme-color" content="#0a2421"><link rel="icon" href="data:,"><style>*{box-sizing:border-box}
+:root{--cream:#fff0c8;--gold:#efc37a;--pale:#e0cc9b;--ink:#301f18;--ch:clamp(118px,min(22.6vh,16.6vw),278px);--cw:calc(var(--ch)*.696);--hh:clamp(56px,8.2vh,82px);--serif:Georgia,'Times New Roman',serif;color-scheme:dark}
+html,body{margin:0;min-height:100%;color:var(--cream);font-family:var(--serif);background:#071f1b}
+button{cursor:pointer;border:none;background:none;color:inherit;font:inherit;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffde88;outline-offset:4px}
+button[hidden],[hidden]{display:none!important}svg{display:block;width:100%;height:100%}h1,h2,p{margin:0}
+header{height:var(--hh);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 3.1%;background:linear-gradient(180deg,#102e28,#0a211f);border-bottom:1px solid #916b38}
+h1{display:flex;align-items:center;gap:.38em;white-space:nowrap;font-size:clamp(22px,2.45vw,37px);font-weight:normal;letter-spacing:-.035em;font-style:italic;text-shadow:0 2px 4px #0007}
+h1 i{display:block;width:1.62em;transform:rotate(-8deg)}
+.round,.label,.tag,#who,#eyebrow,.foot{font:600 12px/1.2 'Segoe UI',Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.round{font-size:clamp(11px,.93vw,15px);letter-spacing:.19em;color:var(--gold);display:flex;align-items:center;gap:12px}
+.round:before,.round:after{content:'✦';font-size:12px;opacity:.8}
+nav{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+nav button{display:flex;align-items:center;justify-content:center;gap:7px;height:38px;min-width:38px;border:1px solid #c4a56870;border-radius:50px;color:#ffecbf;font-size:16px;transition:.2s}
+nav button:hover{background:#d7b06124;border-color:var(--gold)}
+nav button:last-child{padding:0 16px}
+nav button b{font-size:20px;font-weight:normal}nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+main{min-height:605px;height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:23% 6% 34% 8% 24.5% 4.5%;padding:1.1% 3% .8%;background:radial-gradient(ellipse at 50% 51%,#1c6858,#0e5146 42%,#0b3c35 71%,#072b28 100%);box-shadow:inset 0 0 65px #00110caa}
+main:before{content:"";inset:0;position:absolute;pointer-events:none;z-index:-3;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 155 155' width='155' height='155' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='gray' filter='url(%23a)' opacity='.64' d='M0 0H155V155H0Z'/%3E%3C/svg%3E");mix-blend-mode:soft-light;opacity:.64}
+main:after{content:"";width:73%;height:77%;position:absolute;z-index:-2;left:13.5%;top:13%;border:1px solid #ddbd6d17;outline:1px solid #ebd29010;outline-offset:7px;border-radius:50%;box-shadow:0 0 0 18px #13382c0e}
+.gilt{position:absolute;inset:12px;z-index:-1;border:1px solid #d8b57085;border-radius:22px;outline:1px solid #d6ae6240;outline-offset:5px;pointer-events:none}
+.ornament{position:absolute;width:clamp(94px,12vw,200px);color:#deba71;opacity:.83;pointer-events:none;z-index:-1}
+.top-left{top:8px;left:8px}.top-right{top:8px;right:8px;transform:scaleX(-1)}.bot-left{bottom:8px;left:8px;transform:scaleY(-1)}.bot-right{right:8px;bottom:8px;transform:scale(-1)}
+.actors,.table{display:grid;align-items:center;grid-template-columns:24% 52% 24%;width:min(100%,1500px);margin:auto;justify-items:center;height:100%;min-height:0}
+.score{text-align:center;text-shadow:0 2px 3px #001b15}
+.label,.tag{font-size:clamp(10px,.84vw,14px);color:var(--pale);letter-spacing:.15em}
+.score strong{display:block;font-size:clamp(21px,2.05vw,36px);font-weight:normal;margin:5px 0 12px}
+.gems{display:flex;justify-content:center;gap:clamp(9px,1vw,16px)}
+.gems i{height:clamp(11px,1vw,17px);aspect-ratio:1;transform:rotate(45deg);border:1px solid #d5b369;border-radius:2px;box-shadow:inset 0 0 0 2px #16352e,0 1px 4px #01271e;background:#072c26}
+.gems i.won{background:linear-gradient(140deg,#ffecb0,#edaf48);box-shadow:0 0 9px #f8bc4c88,inset 0 0 0 1px #89602e}
+#talk{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:0;gap:clamp(13px,1.4vw,30px)}
+#portrait{width:min(16.9vh,13vw);height:94%;filter:drop-shadow(0 6px 7px #09231f99);cursor:help;flex-shrink:0;max-width:190px;outline-offset:0;border-radius:50%}
+#bubble{position:relative;width:min(26vw,404px);color:var(--ink);background:linear-gradient(110deg,#fff8de,#f0dfb6);border-radius:12px;padding:clamp(10px,1.5vh,20px) clamp(14px,1.42vw,23px);box-shadow:0 5px 10px #061e1c5c, inset 0 0 0 4px #f4e9cc,inset 0 0 0 5px #cbb586;line-height:1.22;font-size:clamp(16px,min(1.44vw,2.43vh),24px);font-style:italic}
+#bubble:before{content:"";position:absolute;top:43%;left:-12px;border-right:14px solid #fbf1d5;border-top:10px solid transparent;border-bottom:7px solid transparent}
+#who,#eyebrow{color:#92442e;font-style:normal;font-size:clamp(10px,.77vw,13px);margin-bottom:5px}
+#edict{align-self:center;justify-self:center;font-size:clamp(14px,1.26vw,21px);color:#f8eace;display:flex;align-items:center;justify-content:center;text-align:center;gap:10px}
+#edict:before,#edict:after{content:"";width:min(7vw,105px);height:1px;background:linear-gradient(90deg,transparent,#dfbb76);margin-right:5px}
+#edict:after{transform:scaleX(-1);margin:0 0 0 5px}
+#edict b{color:#ffcf7c;font-weight:normal}#edict em{color:#ffe0a5}
+.table{width:min(100%,1370px);position:relative}
+#stock,.side,.arena,#decree{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.arena{flex-direction:row;position:relative;gap:1.4vw}
+.versus{color:#e1b46c;line-height:36px;font-size:24px;margin-top:-20px;text-shadow:0 2px 4px #011}
+.tag{margin-top:clamp(12px,2.05vh,24px);letter-spacing:.1em}
+.side .tag{color:#ecdbb2;font-family:Georgia,serif;text-transform:none;letter-spacing:0;font-size:clamp(15px,1.28vw,22px);font-style:italic;font-weight:normal}
+#pCard,#cCard,.card,.slot{width:var(--cw);height:var(--ch);position:relative}
+#pCard{transform:rotate(-6deg)}#cCard{transform:rotate(5deg)}
+.card,.back,.slot{border-radius:calc(var(--cw)*.08)}
+.card{display:block;overflow:hidden;color:#172934;background:radial-gradient(ellipse at 40% 35%,#fffdf2 20%,#fff9e6 79%,#eee0c4);box-shadow:0 2px 0 #b8ab8d,0 4px 8px #031a1899,0 12px 18px #051b1644;user-select:none}
+.card.red{color:#b61e2d}.card svg{pointer-events:none}
+.slot{color:#f1d697aa;display:grid;place-content:center;justify-items:center;border:2px dashed #f7de9d88;background:#072d293b;box-shadow:inset 0 0 22px #09211c38}
+.slot svg{width:calc(var(--cw)*.56);height:auto;filter:sepia(1) saturate(.6);opacity:.34}
+.slot b{font-size:calc(var(--cw)*.26);font-weight:normal;line-height:1}
+.slot.armed{border-color:#ffcf5a;background:#c4933430;color:#ffdf81}
+.slot.armed svg{opacity:.95;filter:none}
+.pile{width:calc(var(--cw)*1.23);height:calc(var(--ch)*.82);position:relative;margin-left:calc(-1 * var(--cw) * .15)}
+.back{position:absolute;left:0;top:0;height:100%;aspect-ratio:.696;border:4px solid #efdbac;outline:1px solid #a18654;background-color:#89212e;background-image:linear-gradient(45deg,transparent 45%,#f9bb6b55 46% 53%,transparent 54%),linear-gradient(-45deg,transparent 45%,#f9bb6b55 46% 53%,transparent 54%),radial-gradient(circle,#f2bd7a 6%,transparent 9%);background-size:14px 14px;transform:rotate(-11deg);display:grid;place-items:center;box-shadow:inset 0 0 0 2px #922d27,inset 0 0 0 3px #f0b466,1px 2px #734b2f,2px 4px #ddd0ab,3px 6px #846744,4px 7px #d2c5a7,4px 12px 15px #05151088}
+.back span{display:grid;place-items:center;width:67%;aspect-ratio:.78;background:#761725;border-radius:50%;border:2px solid #edc27d;outline:1px solid #d59b55;outline-offset:3px}
+.back svg{width:80%;height:auto}
+.flipped{display:flex;align-items:center;justify-content:flex-end;font:normal calc(var(--cw)*.63) Georgia,'Times New Roman';color:#192737;border-radius:8%;position:absolute;top:16%;right:-12%;width:91%;height:75%;padding-right:5%;box-shadow:0 3px #ddc8a4,0 8px 12px #0226;transform:rotate(9deg);background:#fff5dc}
+.flipped.red{color:#ae2233}
+#trumpName{margin-top:clamp(20px,3.5vh,48px);color:#fae4b3}
+#decree{gap:6px;max-width:240px}
+.seal{display:grid;place-items:center;position:relative;isolation:isolate;width:calc(var(--cw)*.79);height:calc(var(--cw)*.89);filter:drop-shadow(1px 5px 4px #02181175);transition:.18s}
+.seal:before,.seal:after{content:'';width:35%;height:61%;z-index:-1;background:linear-gradient(90deg,#821727 9%,#eda94d 10% 14%,#ba2931 15% 84%,#f8a644 85% 89%,#961826 90%);position:absolute;bottom:0;left:15%;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);transform:rotate(21deg)}
+.seal:after{left:auto;right:15%;transform:rotate(-21deg)}
+.wax{display:grid;place-items:center;position:absolute;top:0;width:91%;aspect-ratio:1;border-radius:49% 47% 46% 52%/45% 51% 45% 53%;background:radial-gradient(ellipse at 40% 36%,#d74338 2%,#b12324 52%,#7f181d 61%,#e64936 65%,#a31820 72%);box-shadow:inset 2px 3px 4px #ff846c,inset -2px -5px 4px #620f19,0 2px 2px #450d0b}
+.wax b{width:73%;aspect-ratio:1;display:flex;justify-content:center;align-items:center;border-radius:50%;border:2px dotted #fdac66;font:bold italic calc(var(--cw)*.33) Georgia;color:#fcd391;text-shadow:0 2px #5b1314}
+.wax sup{font-size:.43em;position:relative;top:-.48em}
+#decree strong{font:normal clamp(18px,1.64vw,28px) Georgia;color:#ffdb8b}
+#decree small{font:clamp(12px,1vw,16px)/1.38 'Segoe UI',Arial;color:#efe6cc}
+#decree:enabled:hover .seal,#decree[aria-pressed=true] .seal{transform:rotate(8deg);filter:drop-shadow(0 0 10px #efa53d)}
+#decree.used{opacity:.53;filter:grayscale(.56)}
+#line{align-self:center;display:flex;align-items:center;justify-content:center;gap:22px;z-index:3}
+#hint{font-size:clamp(17px,1.5vw,25px);text-align:center;color:#fff2d2;text-shadow:0 2px 3px #071a12}
+#hint b{color:#ffda87;font-weight:normal}#hint em{font-style:italic}
+#hand{display:flex;align-items:center;justify-content:center;align-self:center;isolation:isolate;min-width:0;padding-top:4px}
+.play{margin:0 calc(var(--cw)*-.056);position:relative;flex-shrink:0;transform:translateY(var(--dy)) rotate(var(--rot));transition:transform .17s,filter .17s;transform-origin:50% 100%;border-radius:10px}
+.play:enabled:hover,.play:enabled:focus-visible{transform:translateY(-10%) rotate(0deg);z-index:15;filter:drop-shadow(0 0 8px #ffd26999)}
+.play:disabled{filter:brightness(.85)}
+.play.trump:after{content:'✦';position:absolute;right:8%;top:2%;font-size:calc(var(--cw)*.17);color:#d2932e}
+.foot{align-self:center;text-align:center;color:#c6c7a7;font-weight:500;font-size:clamp(10px,.76vw,13px);letter-spacing:.12em}
+.primary{font-weight:bold;display:inline-block;color:#3a2517;border-radius:7px;background:linear-gradient(#ffe6aa,#e7b865);padding:10px 25px;box-shadow:0 3px 0 #906332,0 6px 10px #0a21194a,inset 0 0 0 1px #ffe8aa;font-size:clamp(16px,1.22vw,20px);white-space:nowrap}
+.primary:hover{filter:brightness(1.08)}.primary:active{transform:translateY(2px)}
+.arrive{animation:deal .3s ease-out}.land{animation:place .26s ease-out}
+@keyframes deal{from{opacity:0;transform:translate(-95%,-12%) rotate(-16deg)}}
+@keyframes place{from{opacity:.1;transform:translate(5%,65%) rotate(15deg)}}
+.winner{box-shadow:0 0 0 3px #ffd470,0 0 26px #ffb82988,0 9px 14px #02171255}.loser{filter:brightness(.84)}
+dialog{padding:0;border:0;border-radius:16px;max-width:min(92vw,525px);width:100%;background:transparent;color:var(--ink);max-height:94svh}
+dialog::backdrop{background:#021814cb;backdrop-filter:blur(5px)}
+#paper{padding:28px clamp(22px,3vw,40px) 35px;position:relative;background:radial-gradient(#fffae9,#f3e3bb);border:3px solid #d3a452;border-radius:14px;text-align:center;box-shadow:inset 0 0 0 6px #f6e9c6,inset 0 0 0 7px #b98d56}
+#close{position:absolute;right:15px;top:12px;font:30px Georgia;color:#783124;width:38px;height:38px}
+.bigcrown{display:block;width:74px;margin:0 auto 10px}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.05;font-weight:normal;letter-spacing:-.025em}
+#body{font-size:18px;line-height:1.34;margin:20px 0}
+#body p{margin:11px 0}#body .rules{text-align:left;font-size:16.5px}#body b{color:#932e28}
+#ok{color:#fff2cc;background:linear-gradient(#196c58,#104337);box-shadow:0 3px 0 #0d3329,0 5px 8px #62381333}
+#paper button:focus-visible{outline-color:#c39131}
+@media(max-width:900px){.actors,.table{grid-template-columns:22% 56% 22%}#bubble{width:35vw;font-size:15px}#portrait{width:16vw}.round:before,.round:after{display:none}.ornament{width:9vw}main{padding:12px 2.1%}nav{gap:6px}#hand .play{margin:0 -.37vw}}
+@media(max-width:690px){
+:root{--cw:clamp(59px,16.3vw,101px);--ch:calc(var(--cw)*1.46);--hh:55px}
+header{display:flex;justify-content:space-between;padding:0 12px}h1{font-size:clamp(18px,5vw,25px)}nav button{height:32px;min-width:32px}nav button:last-child{padding:0}nav button span{display:none}.round{font-size:11px;position:absolute;top:67px;left:0;width:100%;justify-content:center;z-index:5;pointer-events:none}
+main{grid-template-rows:29% 8% 29% 10% 19% 5%;padding:23px 2.5% 5px;min-height:560px}.gilt{inset:6px;outline-offset:3px}.ornament{width:54px;opacity:.65}.actors{grid-template-columns:1fr 1fr;grid-template-rows:37% 63%}
+#talk{grid-area:2/1/3/3;gap:16px}#portrait{width:min(23vw,12.5vh)}#bubble{font-size:clamp(14px,3.65vw,18px);width:61vw;max-width:290px;padding:11px 14px}#who{display:none}
+.score{display:flex;flex-direction:column;align-items:center;justify-content:center}.label{display:none}.score strong{font-size:clamp(17px,4.2vw,23px);margin:0 0 7px}.gems i{height:9px}.gems{gap:8px}.tag,.side .tag{font-size:12px;text-align:center;margin-top:12px}.table{grid-template-columns:24% 52% 24%}.side .card,.side .slot,#pCard,#cCard{width:calc(var(--cw)*1.13);height:calc(var(--ch)*1.13)}.side .tag{font-size:13px}
+.versus{font-size:13px}.arena{gap:1.2vw}#stock{transform:scale(.9)}#trumpName{margin-top:17px;max-width:86px;font:normal 14px Georgia;letter-spacing:0;text-transform:none}
+#decree{max-width:23vw;gap:3px}#decree strong{font-size:clamp(14px,3.6vw,17px)}#decree small{font-size:11px;line-height:1.2}
+#edict{display:block;font-size:15px;line-height:1.15;padding:0 5%;max-width:95vw}#edict:before,#edict:after,#edict i{display:none}#edict b{display:block;margin-bottom:3px}
+#hand{padding:0}#hand .play{margin:0 calc(var(--cw)*-.133)}.play .card svg .corner{font-size:28px}
+#line{gap:8px;padding:0 8px}#hint{font-size:16px;line-height:1.08}#next{font-size:15px;padding:10px 13px}.foot{font-size:10px;letter-spacing:.04em}.slot{border-width:1px}
+}
+@media(max-width:360px){#hand .play{margin:0 -9.9px}#hint{font-size:14px}.side .tag{font-size:11px}#bubble{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#bubble.mine:before{display:none}
+#bubble.mine{background:linear-gradient(100deg,#fff2cf,#ffe3ab)}
+@media(min-width:691px){
+ #hand{--ch:clamp(109px,min(19.6vh,15.6vw),253px);--cw:calc(var(--ch)*.698);padding-top:0;transform:translateY(-2%)}
+ .foot{position:relative;bottom:1px}
+ .play:enabled:hover,.play:enabled:focus-visible{transform:translateY(-6%) rotate(0)}
+ main{padding-top:min(1.1vw,17px);padding-bottom:min(.8vw,14px)}
+ #hand .play{margin:0 calc(var(--cw)*-.037)}
+}
+@media(max-width:690px){
+ #hand{--cw:clamp(54px,min(15.8vw,10.9vh),101px);--ch:calc(var(--cw)*1.45)}
+ #hand .play{margin:0 calc(var(--cw)*-.125)}
+ #bubble.mine #quote:before{content:'Я — ';font-weight:bold;color:#97382e}
+ #edict{font-size:clamp(13px,3.6vw,16px)}
+ #hand .play .card svg .corner{font-size:23px}
+}
+@media(max-width:375px){#hand .play{margin:0 calc(var(--cw)*-.133)}}
+</style></head>
+<body>
+<header>
+ <h1><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 74" aria-hidden="true"><g stroke="#623614" stroke-width="2" stroke-linejoin="round"><path d="M13 50Q-3 18 22 19Q31 10 46 21Q62 9 72 20Q94 22 79 51Z" fill="#8d272f"/><path d="M19 44Q1 18 25 17Q33 13 41 20L45 24L49 20Q63 8 76 19Q89 25 73 45M45 20V47" fill="none" stroke="#f3cb70" stroke-width="5"/><path d="M6 29L25 44 28 29 45 46 62 29 66 44 85 29 75 57 16 57Z" fill="#f8cf79"/><path d="M14 52Q45 46 77 52L74 64Q45 59 17 64Z" fill="#d49b42"/><path d="M15 50Q45 44 77 50M17 64Q45 59 74 64M45 2V16M39 8H51" stroke="#ffe5a3" stroke-width="4" fill="none"/><circle cx="45" cy="18" r="5" fill="#f6c15e"/><path d="M45 45L52 54 45 62 38 54Z" fill="#ad2d25"/><g fill="#fff4cb"><circle cx="7" cy="29" r="4"/><circle cx="84" cy="29" r="4"/><circle cx="27" cy="29" r="4"/><circle cx="63" cy="29" r="4"/><circle cx="25" cy="55" r="3"/><circle cx="65" cy="55" r="3"/></g></g></svg></i>Маменька, сдавай!</h1>
+ <div class="round" id="round"></div>
+ <nav><button id="sound" title="Звук" aria-label="Включить или выключить звук"></button>
+ <button id="reset" title="Новая партия" aria-label="Новая партия"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg></button>
+ <button id="help" aria-label="Правила игры"><b>?</b><span> Правила</span></button></nav>
+</header>
+<main>
+ <div class="gilt"></div>
+ <div class="ornament top-left"><svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="1.8" fill="none"><path d="M3 110V37Q2 0 39 3H176M15 94V44Q15 15 44 15H134"/><path d="M11 85C25 44 71 58 63 25C59 9 34 15 40 29C44 38 57 32 52 25M10 65C63 5 94 54 118 10M10 58C32 53 13 5 69 10"/><path d="M48 56C54 44 72 62 82 34C57 34 62 50 48 56ZM29 54C22 18 1 23 6 4C35 7 16 31 29 54Z" fill="currentColor" stroke="none"/><path d="M0 0L12 4 17 17 4 12Z M130 14L153 10 130 6 113 10Z M7 93L11 106 7 117 4 106Z" fill="currentColor" stroke="none"/></g></svg></div><div class="ornament top-right"><svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="1.8" fill="none"><path d="M3 110V37Q2 0 39 3H176M15 94V44Q15 15 44 15H134"/><path d="M11 85C25 44 71 58 63 25C59 9 34 15 40 29C44 38 57 32 52 25M10 65C63 5 94 54 118 10M10 58C32 53 13 5 69 10"/><path d="M48 56C54 44 72 62 82 34C57 34 62 50 48 56ZM29 54C22 18 1 23 6 4C35 7 16 31 29 54Z" fill="currentColor" stroke="none"/><path d="M0 0L12 4 17 17 4 12Z M130 14L153 10 130 6 113 10Z M7 93L11 106 7 117 4 106Z" fill="currentColor" stroke="none"/></g></svg></div>
+ <div class="ornament bot-left"><svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="1.8" fill="none"><path d="M3 110V37Q2 0 39 3H176M15 94V44Q15 15 44 15H134"/><path d="M11 85C25 44 71 58 63 25C59 9 34 15 40 29C44 38 57 32 52 25M10 65C63 5 94 54 118 10M10 58C32 53 13 5 69 10"/><path d="M48 56C54 44 72 62 82 34C57 34 62 50 48 56ZM29 54C22 18 1 23 6 4C35 7 16 31 29 54Z" fill="currentColor" stroke="none"/><path d="M0 0L12 4 17 17 4 12Z M130 14L153 10 130 6 113 10Z M7 93L11 106 7 117 4 106Z" fill="currentColor" stroke="none"/></g></svg></div><div class="ornament bot-right"><svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="1.8" fill="none"><path d="M3 110V37Q2 0 39 3H176M15 94V44Q15 15 44 15H134"/><path d="M11 85C25 44 71 58 63 25C59 9 34 15 40 29C44 38 57 32 52 25M10 65C63 5 94 54 118 10M10 58C32 53 13 5 69 10"/><path d="M48 56C54 44 72 62 82 34C57 34 62 50 48 56ZM29 54C22 18 1 23 6 4C35 7 16 31 29 54Z" fill="currentColor" stroke="none"/><path d="M0 0L12 4 17 17 4 12Z M130 14L153 10 130 6 113 10Z M7 93L11 106 7 117 4 106Z" fill="currentColor" stroke="none"/></g></svg></div>
+ <section class="actors">
+  <div class="score"><div class="label">Соперник</div><strong>Павел</strong><div class="gems" id="ps"></div></div>
+  <div id="talk">
+   <div id="portrait" title="Потереть парик на удачу" role="button" tabindex="0" aria-label="Потереть парик Павла"><svg viewBox="0 0 166 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Павел Петрович в пудреном парике">
+<defs>
+ <linearGradient id="brass" x2=".78" y2="1"><stop stop-color="#ffe9a2"/><stop offset=".27" stop-color="#a26b28"/><stop offset=".53" stop-color="#ffe1a3"/><stop offset=".8" stop-color="#956024"/><stop offset="1" stop-color="#efc86d"/></linearGradient>
+ <linearGradient id="cheek" x2=".75" y2="1"><stop stop-color="#ffdfb1"/><stop offset=".58" stop-color="#f6b179"/><stop offset="1" stop-color="#c97559"/></linearGradient>
+ <radialGradient id="rose"><stop stop-color="#dc6257" stop-opacity=".85"/><stop offset="1" stop-color="#ec6452" stop-opacity="0"/></radialGradient>
+ <linearGradient id="coat"><stop stop-color="#203455"/><stop offset="1" stop-color="#0e1e39"/></linearGradient>
+ <clipPath id="medal"><ellipse cx="83" cy="88" rx="70" ry="79"/></clipPath>
+ <g id="curl" stroke="#4b302a" stroke-width="2"><path d="M-15 4Q-17-10-3-12C9-16 20-6 14 5C10 15-4 14-10 9Z" fill="#b6ab9e"/><path d="M-12 4C-13-8 1-14 10-6C20 3 7 14-1 6C-6-1 5-6 7 1" fill="#f7ecd3"/><path d="M-9 1Q-7-6 1-6" fill="none" stroke="#fff"/></g>
+</defs>
+<ellipse cx="83" cy="88" rx="78" ry="86" fill="#4b2b18" stroke="url(#brass)" stroke-width="3"/>
+<ellipse cx="83" cy="88" rx="73" ry="81" fill="#762f2a" stroke="url(#brass)" stroke-width="6"/>
+<g clip-path="url(#medal)" stroke="#4b2e29" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+<path d="M20 111L138 12M10 89L129 7M43 140L158 37M42 164L160 64M79 165L152 92" stroke="#f0b060" opacity=".12" stroke-width="14"/>
+<path d="M38 97Q20 64 46 34T110 20Q150 36 138 88L133 111 143 131 103 136 52 129Z" fill="#c2b9ac"/>
+<path d="M9 180Q11 139 57 129L65 113 109 114 114 127Q160 131 158 180Z" fill="url(#coat)"/>
+<path d="M73 166L49 129 52 114 87 127 117 113 118 132 105 175" fill="#a02929" stroke="#f1bf66" stroke-width="3"/>
+<path d="M64 107L61 136 85 149 107 132 102 104Z" fill="#a35643"/>
+<path d="M60 126L85 136 108 124 102 141 107 147 86 168 66 145Z" fill="#ffefce"/>
+<path d="M80 141L88 149 96 138M77 151L82 158" stroke="#b09e8c" fill="none"/>
+<path d="M30 137L54 127 115 172 82 179Z" fill="#7baaca"/>
+<path d="M29 137L49 128 64 136 46 144Z M121 129L147 139 141 148 111 137Z" fill="#dfaa4d" stroke="#fcdb84"/>
+<path d="M41 143L36 153M48 141L43 151M54 138L49 148M120 137L118 145M128 140L125 148M135 143L132 151" stroke="#f6c760"/>
+<path d="M116 143L120 151 128 150 124 157 128 165 118 164 113 171 110 163 101 164 106 156 102 149 112 151Z" fill="#ffcf62" stroke="#e5e0cb" stroke-width="1.6"/>
+<circle cx="115" cy="157" r="4" fill="#991b26"/>
+<use href="#curl" x="39" y="58"/><use href="#curl" x="36" y="76"/><use href="#curl" x="37" y="94"/><use href="#curl" x="43" y="110"/>
+<use href="#curl" x="127" y="53"/><use href="#curl" x="131" y="71"/><use href="#curl" x="131" y="89"/><use href="#curl" x="126" y="108"/>
+<path d="M49 77C27 66 36 104 52 98M116 78C141 62 129 103 116 96" fill="#e39a69"/>
+<path d="M45 60Q48 21 86 26Q126 28 121 71L116 93Q125 107 103 119Q99 134 81 131Q61 132 61 119Q43 109 49 91Z" fill="url(#cheek)"/>
+<path d="M49 60Q48 110 65 114Q63 127 77 130Q61 130 61 119Q43 109 49 91L45 60Z" fill="#cc7f61" stroke="none"/>
+<path d="M44 68C40 53 28 45 42 33Q40 20 57 21Q70 6 85 18Q105 7 113 23Q143 25 123 67L115 62Q119 47 109 40Q86 52 62 41L55 49 53 67Z" fill="#f9efdc"/>
+<path d="M52 34Q77 45 97 35M58 27Q79 34 90 28M97 20Q99 33 113 33M116 27Q118 35 123 38M42 39L51 44" stroke="#baaa99" fill="none"/>
+<path d="M55 67Q62 60 77 70Q61 77 55 67M91 69Q103 56 114 62Q111 74 91 69Z" fill="#fff5e0" stroke-width="1.8"/>
+<g fill="#30282a" stroke="none"><ellipse cx="69" cy="68" rx="3.4" ry="4"/><ellipse cx="105" cy="65" rx="3.6" ry="4"/></g>
+<path d="M53 57Q66 53 76 62M91 56Q103 42 114 53" stroke-width="5" fill="none"/>
+<ellipse cx="62" cy="89" rx="15" ry="13" fill="url(#rose)" stroke="none"/><ellipse cx="105" cy="86" rx="15" ry="13" fill="url(#rose)" stroke="none"/>
+<path d="M86 68Q82 76 74 86Q71 93 85 92L92 89" fill="#ee985f" stroke-width="2.2"/>
+<path d="M69 106Q85 95 101 102Q86 110 69 106Z" fill="#8a3836" stroke-width="1.7"/>
+<path d="M77 112Q84 114 90 111M94 94L102 98" stroke="#ac5442" fill="none" stroke-width="1.5"/>
+<circle cx="109" cy="94" r="1.5" fill="#362122" stroke="none"/>
+</g>
+<ellipse cx="83" cy="88" rx="71" ry="79.5" fill="none" stroke="#fff2b3" stroke-width="1.5"/>
+<ellipse cx="83" cy="88" rx="75" ry="83" fill="none" stroke="#fff1b1" stroke-width="2" stroke-dasharray="1 5"/>
+</svg></div>
+   <div id="bubble"><div id="who"></div><div id="quote" aria-live="polite"></div></div>
+  </div>
+  <div class="score"><div class="label">Вы</div><strong>Екатерина II</strong><div class="gems" id="cs"></div></div>
+ </section>
+ <section id="edict" aria-live="polite"></section>
+ <section class="table">
+  <div id="stock">
+   <div class="pile"><div class="flipped" id="trump"></div><div class="back"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 74" aria-hidden="true"><g stroke="#623614" stroke-width="2" stroke-linejoin="round"><path d="M13 50Q-3 18 22 19Q31 10 46 21Q62 9 72 20Q94 22 79 51Z" fill="#8d272f"/><path d="M19 44Q1 18 25 17Q33 13 41 20L45 24L49 20Q63 8 76 19Q89 25 73 45M45 20V47" fill="none" stroke="#f3cb70" stroke-width="5"/><path d="M6 29L25 44 28 29 45 46 62 29 66 44 85 29 75 57 16 57Z" fill="#f8cf79"/><path d="M14 52Q45 46 77 52L74 64Q45 59 17 64Z" fill="#d49b42"/><path d="M15 50Q45 44 77 50M17 64Q45 59 74 64M45 2V16M39 8H51" stroke="#ffe5a3" stroke-width="4" fill="none"/><circle cx="45" cy="18" r="5" fill="#f6c15e"/><path d="M45 45L52 54 45 62 38 54Z" fill="#ad2d25"/><g fill="#fff4cb"><circle cx="7" cy="29" r="4"/><circle cx="84" cy="29" r="4"/><circle cx="27" cy="29" r="4"/><circle cx="63" cy="29" r="4"/><circle cx="25" cy="55" r="3"/><circle cx="65" cy="55" r="3"/></g></g></svg></span></div></div>
+   <div class="tag" id="trumpName"></div>
+  </div>
+  <div class="arena">
+   <div class="side"><div id="pCard"></div><div class="tag">Карта Павла</div></div>
+   <span class="versus">✦</span>
+   <div class="side"><div id="cCard"></div><div class="tag">Ваша карта</div></div>
+  </div>
+  <button id="decree" aria-pressed="false" title="Один раз за партию можно забрать взятку любой картой">
+   <span class="seal"><span class="wax"><b>Е<sup>II</sup></b></span></span><strong id="decreeName">Издать указ</strong>
+   <small id="decreeHint">Любая карта бьёт всё<br>1 раз за партию</small>
+  </button>
+ </section>
+ <section id="line" aria-live="polite"><div id="hint"></div><button class="primary" id="next" hidden></button></section>
+ <section id="hand" aria-label="Карты Екатерины"></section>
+ <div class="foot" id="foot"></div>
+</main>
+<dialog id="modal" aria-labelledby="mTitle">
+ <div id="paper">
+ <button id="close" aria-label="Закрыть">×</button>
+ <i class="bigcrown"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 74" aria-hidden="true"><g stroke="#623614" stroke-width="2" stroke-linejoin="round"><path d="M13 50Q-3 18 22 19Q31 10 46 21Q62 9 72 20Q94 22 79 51Z" fill="#8d272f"/><path d="M19 44Q1 18 25 17Q33 13 41 20L45 24L49 20Q63 8 76 19Q89 25 73 45M45 20V47" fill="none" stroke="#f3cb70" stroke-width="5"/><path d="M6 29L25 44 28 29 45 46 62 29 66 44 85 29 75 57 16 57Z" fill="#f8cf79"/><path d="M14 52Q45 46 77 52L74 64Q45 59 17 64Z" fill="#d49b42"/><path d="M15 50Q45 44 77 50M17 64Q45 59 74 64M45 2V16M39 8H51" stroke="#ffe5a3" stroke-width="4" fill="none"/><circle cx="45" cy="18" r="5" fill="#f6c15e"/><path d="M45 45L52 54 45 62 38 54Z" fill="#ad2d25"/><g fill="#fff4cb"><circle cx="7" cy="29" r="4"/><circle cx="84" cy="29" r="4"/><circle cx="27" cy="29" r="4"/><circle cx="63" cy="29" r="4"/><circle cx="25" cy="55" r="3"/><circle cx="65" cy="55" r="3"/></g></g></svg></i><div id="eyebrow"></div><h2 id="mTitle"></h2>
+ <div id="body"></div>
+ <button class="primary" id="ok"></button></div>
+</dialog>
+<noscript>Для игры включите JavaScript в браузере.</noscript>
+<script>'use strict';
+// Чистая логика. При равенстве спор решает тот, кто ходил первым.
+const suits=['♠','♥','♣','♦'], suitName=['Пики','Червы','Трефы','Бубны'];
+const ranks=['6','7','8','9','10','В','Д','К','Т'];
+const names=['Шестёрка','Семёрка','Восьмёрка','Девятка','Десятка','Валет','Дама','Король','Туз'];
+const events=[
+ ['Борьба за корону','Старшая карта берёт взятку. Козырь сильнее.'],
+ ['Казна пуста','Шестёрка старше туза. На остальное денег нет.'],
+ ['День наоборот','Младшая карта старше. Козыри в силе.'],
+ ['Гатчинский туман','Павел спрятал достоинство карты. Видна только масть.'],
+ ['Светский скандал','Козырей нет. Связи сегодня не работают.'],
+ ['Равенство перед мамой','При равенстве очко получает Екатерина.'],
+ ['Бал лакеев','Валет старше всех в своей группе. Козырь сильнее.'],
+ ['Бунт бухгалтеров','Числовые карты 6–10 старше картинок и туза.'],
+ ['Приём у императрицы','Дама старше всех в своей группе. Козырь сильнее.'],
+ ['Налог на роскошь','Туз стал самой слабой картой. Козырь сильнее.'],
+ ['Сыновний долг','Если масти совпали, вы забираете взятку.'],
+ ['Маскарад','Козыри слабее всех остальных мастей.']
+];
+function shuffle(a,rng=Math.random){
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+}
+function deal(rng=Math.random){
+ const deck=shuffle(Array.from({length:36},(_,i)=>({r:i%9,s:Math.floor(i/9)})),rng);
+ const trump=deck[14].s;
+ const pack=shuffle([1,2,4,5,6,7,8,9,10,11],rng);
+ const calendar=[0,...pack.slice(0,5)];
+ calendar.splice(2+Math.floor(3*rng()),0,3);
+ return {hand:deck.slice(0,7).sort((a,b)=>a.r-b.r||a.s-b.s),bot:deck.slice(7,14),trump,calendar,
+  n:0,me:0,him:0,used:false,armed:false,played:false,over:false,special:false};
+}
+function power(c,t,e){
+ let v=c.r;
+ if(e===1&&v===0||e===6&&v===5||e===8&&v===6)v=10;
+ if(e===2)v=8-v;
+ if(e===7&&v<=4)v+=10;
+ if(e===9&&v===8)v=-1;
+ return v+(c.s===t?(e===4?0:e===11?-24:24):0);
+}
+function judge(g,c){
+ const p=g.bot[g.n],e=g.calendar[g.n],t=g.trump;
+ if(g.armed)return [true,'Такова моя воля!'];
+ if(e===10&&p.s===c.s)return [true,'Сыновний долг'];
+ const v=power(c,t,e)-power(p,t,e);
+ if(v===0)return e===5?[true,'Равенство в мою пользу']:[false,'Равенство за Павлом'];
+ if(e!==4&&(p.s===t)!==(c.s===t))return [v>0,e===11?'Козырь подвёл':'Решил козырь'];
+ return [v>0,e===2?'Младшая берёт':e!==0&&e!==3&&Math.sign(c.r-p.r)!==Math.sign(v)?events[e][0]:'По старшинству'];
+}
+function take(g,i){
+ if(g.played||g.over||!g.hand[i])return null;
+ let c=g.hand[i],p=g.bot[g.n],e=g.calendar[g.n],order=g.armed;
+ const [win,reason]=judge(g,c);
+ g.hand.splice(i,1);g.played=true;g.used=g.used||order;g.armed=false;
+ if(win)g.me++;else g.him++;
+ g.over=Math.max(g.me,g.him)===4;
+ if(win&&e===3)g.special=true;
+ return {c,p,e,win,order,reason};
+}
+function advance(g){
+ if(g.played&&!g.over){g.n++;g.played=false;return true}return false;
+}
+if(typeof module!=='undefined')module.exports={deal,advance,take,judge,power};
+
+// Реплики вымышлены. При исчерпании колода шуток перемешивается.
+const jokes={
+ open:[
+ 'Маменька, сыграем на корону? Я уже измерил голову.',
+ 'Можно я хоть раз побуду императором? Пока вы сдаёте.',
+ 'Я принёс свою колоду. В ней тридцать шесть наследников.',
+ 'Если выиграю, вы при дворе вслух скажете, что я молодец?',
+ 'А в короне есть дырочки для проветривания мыслей?',
+ 'Условия просты. Я выигрываю трон, вы — ещё одного внука.',
+ 'Маменька, я повзрослел. Сегодня играем на настоящую страну.'
+ ],
+ lead:[
+ 'Я всё просчитал. Осталось выяснить, что за значки по углам.',
+ 'Потёмкин видел мои карты. Сказал, что они очень живописны издалека.',
+ 'Крупье, раздайте мне, пожалуйста, полномочия.',
+ 'Я запретил себе нервничать. Пока не исполняется.',
+ 'В случае поражения прошу считать это репетицией.',
+ 'Мне гадалка нагадала трон. Правда, в мебельном ряду.',
+ 'Ваша очередь, маменька. Моя, как обычно, лет через тридцать.',
+ 'Гвардия за меня. Обе игрушечные роты.',
+ 'А можно я буду ходить дважды? Один раз как Павел, второй как Первый.',
+ 'На моих картах написано «В». Это «властелин»?',
+ 'Мы с конём составили план. На моём месте сейчас должен сидеть конь.',
+ 'Я вызвал на дуэль вероятность. Она прислала дробь.',
+ 'На всякий случай я уже отчеканил монету. Одну. Из пряника.',
+ 'У меня в рукаве туз. Простите, это локоть.',
+ 'Если что, под столом сидит свидетель. Можете не кормить.'
+ ],
+ winning:[
+ 'Корону отнесите в мою комнату. Только тихо, я уже сплю.',
+ 'Первым указом отменю фразу «пока живёшь в моём дворце».',
+ 'Я уже придумал гимн. Там шесть куплетов и все про меня.',
+ 'Я велел расширить дверной проём. Для короны. И для самомнения.',
+ 'Маменька, начните потихоньку собирать фаворитов.',
+ 'У меня даже осанка стала государственной!'
+ ],
+ losing:[
+ 'Маменька, вы меня для чего родили? Для статистики?',
+ 'Гатчина, приём. Они опять меня воспитывают.',
+ 'Можно корону хотя бы поносить по коридору?',
+ 'Я в двух взятках от того, чтобы написать очень обидный манифест.',
+ 'Кажется, мой трон опять отложили до следующего квартала.',
+ 'Карамзин, прекратите записывать. Это не для учебника.'
+ ],
+ victory:[
+ 'Паша, я тебя девять месяцев носила. Теперь ты неси чай.',
+ 'Вот видишь, сынок. И без переворота можно.',
+ 'Кто у нас тут маленький самодержец? Правильно, пока никто.',
+ 'Молодец, Паша. Почти получилось. Эту фразу я уже велела вычеканить.',
+ 'Запишите в протокол, что сын сам всё отдал. Почти добровольно.',
+ 'Сынок, у тебя мои глаза и мой характер. На этом пока всё.',
+ 'Фельдмаршал, унесите у Павла табурет. Он опять принимает его за престол.',
+ 'Я обещала тебе блестящее будущее. Вот тряпочка, вот самовар.',
+ 'Велите художнику писать меня с этой стороны. С победной.',
+ 'Вся власть в моих руках. И ещё пара карт.',
+ 'Я выиграла? Как неожиданно. Оркестр, как репетировали!'
+ ],
+ defeat:[
+ 'Паша, отдай. Я просто посмотреть дала.',
+ 'Это не проигрыш. Это государственная программа поддержки молодёжи.',
+ 'Так, эту страницу мемуаров мы склеим.',
+ 'Сынок, а ты точно мой? Я так хорошо не играю.',
+ 'Ничего себе. Умеет, когда грозишь отправить в бухгалтерию.',
+ 'Позовите Вольтера. Мне срочно нужно философское оправдание.',
+ 'Придётся отменить среду. Неприятный получился день.',
+ 'Впервые вижу, чтобы наследник что-то получил при мне.',
+ 'Секретарь, запишите мне эту взятку в расходы на образование.',
+ 'Кто поставил ему на стол карту? Я же просила поставить глобус.',
+ 'Хороший ход, сынок. Вот только зря ты уже сел на меня.'
+ ],
+ seal:[
+ 'Согласно моему же указу, я права. С оригиналом я согласна.',
+ 'Разрешаю себе победить. Прошение рассмотрено мной в мою пользу.',
+ 'Эту карту я произвожу в тузы с выплатой жалованья задним числом.',
+ 'Павел, ты хотел конституцию? Пока вот один пункт.',
+ 'Голосовали всем двором. Я — за, двор — на улице.',
+ 'Закон обратной силы не имеет. А я имею.'
+ ],
+ wig:[
+ 'Маменька, перестаньте. Это несущий локон!',
+ 'Там нет туза. Там бутерброд и план реформ.',
+ 'Ещё раз потрёте — явится Потёмкин и начнёт строить.',
+ 'Осторожно! В левом локоне живёт министр финансов.',
+ 'Пудра казённая! У меня за каждую снежинку отчёт.',
+ 'Ну всё. Теперь в Гатчине метель.',
+ 'Это уже не причёска. Это объект культурного наследия.',
+ 'Вы только что назначили мою чёлку губернатором Перми.'
+ ],
+ fog:['Я прижал карту париком. Теперь даже я не помню, что там.','Масть покажу. Достоинство оставлю при себе.','Карту засекретил. Генштаб выдал мне её оборотную сторону.'],
+ events:['','В казне шесть рублей. Предлагаю считать это козырным фондом.','Теперь чем младше, тем лучше. Наконец-то мой закон!','','Титулы отменили на один ход. Можете звать меня Пашкой.','Суд назначен. Судья вы. Адвокат тоже вы. А я тогда кто?','Лакей объявил забастовку. Пришлось дать ему чин.','Картинки считать трудно. Бухгалтер требует цифры.','При дамах я встаю. Даже если они картонные.','Туз всё переписал на тёщу, но налоговая догадалась.','Если масть совпадёт, я уступлю. Я же у вас воспитанный.','Козырям выдали маски. Теперь их никто не боится.'],
+ good:[
+ ['Корона остаётся дома','Я назначила Павла министром ожидания. В должность он вступит позже.'],
+ ['Екатерина Великая. Опять','Сыну я тоже вручила державу. Мандарин с крестиком из гвоздики. Неотличимо.'],
+ ['Трон занят до обеда','Я пообещала Паше передать власть. Передала власть над пультом от камина.'],
+ ['Материнский капитал','Павел получил урок, я получила страну. По-моему, обоим пригодится.'],
+ ['Здоровая преемственность','По моей просьбе портной обновил фамильную вышивку. Теперь там «Ещё пять минуточек, Паша».']
+ ],
+ bad:[
+ ['Павел Первый. Я вторая','Он издал первый указ. Теперь все карты должны лежать по росту, а по воскресеньям маршировать.'],
+ ['Корона у сына','Через три минуты Паша вернулся. Спрашивает, как выключить империю на ночь.'],
+ ['В Гатчине праздник','Он объявил себя самодержцем. Я напомнила, что в десять дома. Подчинился.'],
+ ['Власть сменилась','Первым делом Павел переименовал Санкт-Петербург в Мам-я-самбург. Гравёры плачут.'],
+ ['Трон перешёл по наследству','Павел хотел торжественно сесть на престол. Там кот. Идут переговоры.']
+ ]
+};
+const bags={};
+function pick(k){
+ if(!bags[k]||!bags[k].length)bags[k]=shuffle(jokes[k].slice());
+ return bags[k].pop();
+}
+function response(z){
+ if(z.order)return pick('seal');
+ if(z.e===3)return z.win?'Павел, у тебя парик просвечивает. Особенно когда ты врёшь.':'Всё-таки стоило заглянуть в парик, пока он чихал.';
+ if(z.p.r===z.c.r)return z.win?'Мы равны, сынок. Просто у меня равенства больше.':'Ничья? И тебе очко? Паша, ты точно мой сын.';
+ if(z.e===10&&z.c.s===z.p.s)return 'Как приятно, когда сын отдаёт долг. Даже если он об этом не знал.';
+ if(z.win&&z.c.r===0)return 'Всю империю тащит на себе одна шестёрка. Как обычно.';
+ if(z.win&&z.c.r===6&&z.p.r===7)return 'Паша, дома всегда дама старше короля.';
+ if(!z.win&&z.p.r===5)return 'Кто пустил этого лакея за стол? И почему он играет лучше меня?';
+ if(z.win&&z.p.r===8)return 'Твой туз, Паша, отправляется в ссылку. На дно колоды.';
+ return pick(z.win?'victory':'defeat');
+}
+
+const $=s=>document.getElementById(s);
+const crown=document.querySelector('.bigcrown').innerHTML;
+const sym=[
+'M0 -13C-2 -8 -12 -3 -12 4C-12 10 -6 14 -1 7Q-1 11 -5 14H5Q1 11 1 7C6 14 12 10 12 4C12 -3 2 -8 0 -13Z',
+'M0 12C-1 9 -13 2 -12 -6C-11 -14 -2 -14 0 -7C2 -14 11 -14 12 -6C13 2 1 9 0 12Z',
+'M-2 -1C-11 -15 11 -15 2 -1C16 -7 14 16 1 7Q1 11 5 14H-5Q-1 11 -1 7C-14 16 -16 -7 -2 -1Z',
+'M0 -14L10 0L0 14L-10 0Z'];
+function pip(s,x,y,size,flip=false){
+ return `<path transform="translate(${x} ${y}) rotate(${flip?180:0}) scale(${size/26})" fill="currentColor" d="${sym[s]}"/>`;
+}
+function face(c){
+ // Двухголовая фигура в традиции игральной колоды.
+ const queen=c.r===6,jack=c.r===5,coat=c.s%2?'#982d33':'#193449';
+ let top=`<g stroke="#522c25" stroke-width="1.15" stroke-linejoin="round">
+ <path d="M26 83L26 66L45 55L60 56L74 65V83Z" fill="${coat}"/>
+ <path d="M27 72L46 57L68 82H55L34 65L46 82H27Z" fill="#d2a248"/>
+ <path d="M39 58L52 73L63 55L52 52Z" fill="#fff5d5"/>
+ <path d="M35 39Q29 56 37 60L45 55L60 59Q75 53 64 34Z" fill="${queen?'#d7bc79':'#594134'}"/>
+ <path d="M41 41Q41 29 60 34L61 44L66 48L61 50L60 57Q50 62 42 54Z" fill="#f7cda1"/>
+ <path d="M42 38Q47 46 38 49Q45 52 38 56Q30 52 36 42Z" fill="#faf1d2"/>
+ <path d="M55 43L60 42M56 53H61" fill="none"/><circle cx="58" cy="45" r=".8"/>
+ ${!queen&&!jack?'<path d="M46 49Q49 58 61 52L59 63L51 61L43 55Z" fill="#623928"/><path d="M50 54Q59 46 64 53Z" fill="#6f432a"/>':''}
+ ${jack?'<path d="M34 37Q45 18 68 34L62 39 37 41Z" fill="#bb4030"/><path d="M35 39H66V42H35Z" fill="#e9b855"/><path d="M40 35Q24 22 30 17Q46 21 40 35" fill="#ceaf66"/>':'<path d="M36 40L31 26L43 32L49 20L56 31L68 26L63 40Z" fill="#edbd58"/><path d="M35 36H64M49 29L52 32 49 35 46 32Z" fill="#b58"/>'}
+ ${queen?'<circle cx="42" cy="53" r="2.5" fill="#ffffdf"/><path d="M40 59Q56 80 63 58" fill="none" stroke="#fff4ca" stroke-width="3" stroke-dasharray="2 2"/>':''}
+ <path d="M27 81L73 68L74 82Z" fill="#e3b24f"/><path d="M32 80L71 70" stroke="#ffefd1" stroke-dasharray="2 2"/>
+ </g>${pip(c.s,69,52,10)}`;
+ return `<path d="M25 21H75V123H25Z" fill="#fbefd0" stroke="#caac6a"/><g transform="translate(0 -10)">${top}</g><g transform="rotate(180 50 72) translate(0 -10)">${top}</g>`;
+}
+function art(c,secret=false,kind=''){
+ const idx=secret?'?':ranks[c.r];
+ const corner=`<text class="corner" x="13" y="23" fill="currentColor" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-size="${idx==='10'?19:23}" font-weight="bold">${idx}</text>${pip(c.s,13,33,13)}`;
+ let mid='';
+ if(secret)mid=`<path fill="#922934" stroke="#bd9250" stroke-width="2" d="M26 12H74V132H26Z"/><text fill="#ffdfa2" x="50" y="86" text-anchor="middle" font-size="52">?</text>`;
+ else if(c.r===8)mid=`<path d="M50 30L80 72 50 114 20 72Z M50 35L76 72 50 109 24 72Z" stroke="#dbbc7c" stroke-width=".9" fill="none"/>${pip(c.s,50,72,46)}`;
+ else if(c.r>4)mid=face(c);
+ else{
+ const ys=c.r<2?[29,72,115]:c.r===2?[28,72,116]:[26,56,88,118];
+ for(const y of ys)for(const x of [32,68])mid+=pip(c.s,x,y,19,y>72);
+ for(const y of [[],[50],[50,94],[72],[41,103]][c.r])mid+=pip(c.s,50,y,19,y>72);
+ }
+ return `<span class="card ${c.s%2?'red':''} ${kind}"><svg aria-hidden="true" viewBox="0 0 100 144"><rect x="4" y="4" width="92" height="136" rx="5" stroke="#d3b877" stroke-width=".75" fill="none"/>${corner}<g transform="rotate(180 50 72)">${corner}</g>${mid}</svg></span>`;
+}
+let G,mode='',proceed=null,snd=false,ctx=null,wigs=0,stats={won:0,lost:0};
+try{snd=localStorage.mamSound==='on';stats=JSON.parse(localStorage.mamStats)||stats}catch{}
+function music(notes=[500],base=.085){
+ if(!snd)return;
+ try{
+ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();
+ notes.forEach((f,i)=>{
+ const t=ctx.currentTime+i*base,osc=ctx.createOscillator(),vol=ctx.createGain();
+ osc.type='triangle';osc.frequency.setValueAtTime(f,t);vol.gain.setValueAtTime(.0001,t);vol.gain.exponentialRampToValueAtTime(.075,t+.009);vol.gain.exponentialRampToValueAtTime(.0001,t+.29);
+ osc.connect(vol);vol.connect(ctx.destination);osc.start(t);osc.stop(t+.30);
+ });
+ }catch{}
+}
+function volume(){
+ $('sound').setAttribute('aria-pressed',String(snd));
+ $('sound').innerHTML='<svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path d="'+(snd?'M15 8Q19 12 15 16 M18 5Q25 12 18 19':'M16 9L22 15M22 9L16 15')+'"/></svg>';
+}
+$('sound').onclick=()=>{snd=!snd;volume();try{localStorage.mamSound=snd?'on':'off'}catch{}music([392,523,659])};
+function say(line,you=false){
+ $('bubble').classList.toggle('mine',you);
+ $('who').textContent=you?'Я, Екатерина II':'Павел Петрович';
+ $('quote').textContent='«'+line+'»';
+}
+function wig(){
+ wigs++;say(wigs===5?'Поздравляю. Вы открыли третий пробор. Теперь их больше, чем у меня губерний.':pick('wig'));music([330,247,392],.06);
+}
+$('portrait').onclick=wig;
+$('portrait').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wig()}};
+function score(){
+ for(const [id,n] of [['ps',G.him],['cs',G.me]]){
+  $(id).innerHTML='<i class="won"></i>'.repeat(n)+'<i></i>'.repeat(4-n);
+  $(id).setAttribute('aria-label',n+' из 4');$(id).title=n+' из 4';
+ }
+ $('round').textContent='Взятка '+(G.n+1)+' из 7';
+}
+function explain(){
+ if(G.played)return;
+ $('hint').innerHTML=G.armed?'<b>Указ готов.</b> Выберите любую карту':G.calendar[G.n]===3?'Под париком <b>'+suitName[G.bot[G.n].s].toLowerCase()+'</b>. Рискнёте?':'<b>Ваш ход.</b> Выберите карту';
+}
+function preview(i){
+ if(G.played||!G.hand[i])return;
+ if(G.calendar[G.n]===3&&!G.armed){explain();return}
+ const [win,why]=judge(G,G.hand[i]);
+ $('hint').innerHTML='<b>'+(win?'Ваша взятка':'Возьмёт Павел')+'</b> · '+why.toLowerCase();
+}
+function cards(){
+ $('hand').innerHTML='';
+ G.hand.forEach((c,i)=>{
+ const k=i-(G.hand.length-1)/2;
+ const el=document.createElement('button');
+ el.className='play'+(c.s===G.trump?' trump':'');
+ el.style.setProperty('--rot',(k*3.9)+'deg');el.style.setProperty('--dy',(k*k*1.12)+'%');
+ el.innerHTML=art(c);el.disabled=G.played;el.ariaLabel=`${i+1}. ${names[c.r]}, ${suitName[c.s]}`;el.setAttribute('aria-label',el.ariaLabel);
+ el.onmouseenter=el.onfocus=()=>preview(i);el.onmouseleave=el.onblur=explain;el.onclick=()=>play(i);
+ $('hand').appendChild(el);
+ });
+ $('foot').textContent=G.over?'Партия окончена':(innerWidth>690&&!G.played?(G.hand.length===1?'Клавиша 1':'Клавиши 1–'+G.hand.length)+'  ·  ':'')+'До четырёх взяток  ·  '+G.me+' : '+G.him+' в партии';
+}
+function stamp(){
+ const d=$('decree');d.disabled=G.used||G.played;d.classList.toggle('used',G.used);d.setAttribute('aria-pressed',String(G.armed));
+ $('decreeName').textContent=G.used?'Указ издан':G.armed?'Отозвать указ':'Издать указ';
+ $('decreeHint').innerHTML=G.used?'Чернила кончились':G.armed?'Следующая карта<br>точно победит':'Любая карта бьёт всё<br>1 раз за партию';
+ if(!G.played)$('cCard').innerHTML='<div class="slot '+(G.armed?'armed':'')+'">'+crown+'<b>↓</b></div>';
+}
+$('decree').onclick=()=>{
+ if(G.used||G.played)return;
+ G.armed=!G.armed;stamp();explain();music(G.armed?[196,392,523]:[392,196]);
+ if(G.armed)say('Секретарь, несите перо. Я сейчас поправлю математику.',true);
+ else say('Уф. А я уж думал, вы опять победите законодательно.');
+};
+function openTrick(){
+ const p=G.bot[G.n],e=G.calendar[G.n];
+ $('next').hidden=true;
+ $('pCard').innerHTML=art(p,e===3,'arrive');$('pCard').setAttribute('aria-label',(e===3?'Скрытая карта':names[p.r])+', '+suitName[p.s]);
+ $('edict').innerHTML=`<b>${events[e][0]}</b><i>·</i><span>${events[e][1]}</span>`;
+ $('trumpName').textContent=(e===4?'Без козыря':e===11?'Антикозырь · '+suitName[G.trump]:'Козырь · '+suitName[G.trump]);
+ $('stock').style.opacity=e===4?.45:1;
+ const line=G.n===0?pick('open'):e===3?pick('fog'):G.him===3&&G.me===3?'Сейчас решится всё. Велите коту освободить трон.':G.me===3?pick('losing'):G.him===3?pick('winning'):Math.random()<.56?jokes.events[e]:pick('lead');
+ say(line);score();stamp();cards();explain();
+}
+function start(){
+ G=deal();$('trump').className='flipped'+(G.trump%2?' red':'');$('trump').textContent=suits[G.trump];
+ openTrick();music([330,392,494]);
+}
+function play(i){
+ const z=take(G,i);if(!z)return;
+ $('pCard').innerHTML=art(z.p,false,z.win?'loser':'winner');
+ $('pCard').setAttribute('aria-label',names[z.p.r]+', '+suitName[z.p.s]);
+ $('cCard').innerHTML=art(z.c,false,'land '+(z.win?'winner':'loser'));
+ say(response(z),true);score();stamp();cards();
+ $('hint').innerHTML='<b>'+(z.win?'Взятка ваша!':'Павел берёт!')+'</b>'+(innerWidth>=660?' '+z.reason:'');
+ $('next').textContent=G.over?'Судьба короны →':'Дальше →';$('next').hidden=false;
+ if(G.over){stats[G.me===4?'won':'lost']++;try{localStorage.mamStats=JSON.stringify(stats)}catch{}}
+ music(z.order?[130,196,392,523]:z.win?[392,494,587]:[330,247,196]);
+}
+function modal(type,title,top,body,button,fn){
+ mode=type;proceed=fn;
+ $('mTitle').textContent=title;$('eyebrow').textContent=top;$('body').innerHTML=body;$('ok').textContent=button;
+ if(!$('modal').open)$('modal').showModal();
+ $('ok').focus({preventScroll:true});
+}
+function dismiss(){if($('modal').open)$('modal').close();mode=''}
+$('close').onclick=dismiss;
+$('ok').onclick=()=>{let fn=proceed;dismiss();if(fn)fn()};
+$('modal').onclose=()=>{mode=''};
+$('modal').onclick=e=>{if(e.target===$('modal'))dismiss()};
+$('help').onclick=()=>modal('help','Как удержать трон','Краткий курс самодержавия',
+ `<div class="rules"><p>Вы играете за <b>Екатерину II</b>. Павел ходит первым. На руках по семь карт. Кто возьмёт <b>4 взятки</b>, тому достанется корона.</p>
+ <p>Нажмите любую карту. Можно не ходить в масть. Козырь со звёздочкой бьёт любую обычную карту. Если обе карты козырные или обе обычные, выигрывает старшая.</p>
+ <p><b>6 &lt; 7 &lt; 8 &lt; 9 &lt; 10 &lt; В &lt; Д &lt; К &lt; Т.</b> При равенстве побеждает Павел. На каждом ходу читайте новое правило над столом.</p>
+ <p><b>Издать указ</b> можно один раз за партию. Нажмите на печать, затем на карту, и взятка ваша. До хода указ можно отозвать.</p>
+ <p>Клавиши 1–7 выбирают карту слева направо, U ставит печать, пробел продолжает игру. К парикам просьба не прикасаться.</p></div>`,'Всё ясно, сдавай!');
+$('reset').onclick=()=>modal('reset','Пересдать карты?','Внеочередная смена колоды','<p>Текущий расклад отправится в архив под грифом «Такого не было».</p>','Пересдать',start);
+function next(){
+ if(!G.played)return;
+ if(!G.over){advance(G);openTrick();music([294,392],.055);return}
+ if(!G.ending)G.ending=pick(G.me===4?'good':'bad');
+ const [a,b]=G.ending;
+ const award=G.me===4&&G.him===0?'Орден сухого разгрома':G.me===4&&!G.used?'Орден чистых рук':G.special?'Медаль за проницательность':wigs>=3?'Почётный парикмахер двора':G.me===4?'Самодержица карточного стола':'Почётная мать императора';
+ music(G.me===4?[262,330,392,523,660,784]:[392,370,294,196],.14);
+ modal('finish',a,(G.me===4?'Победа':'Поражение')+' · Екатерина '+G.me+' : '+G.him+' Павел',
+ `<p>${b}</p><p><b>✦ ${award} ✦</b></p><p style="font-size:15px">Всего побед у вас — ${stats.won}, у Павла — ${stats.lost}.</p>`,'Ещё партию',start);
+}
+$('next').onclick=next;
+document.addEventListener('keydown',ev=>{
+ if($('modal').open||ev.repeat||ev.altKey||ev.ctrlKey||ev.metaKey)return;
+ if(ev.code==='Space'){ev.preventDefault();if(G.played)next();else if(ev.target.tagName==='BUTTON')ev.target.click();return}
+ if(ev.key>='1'&&ev.key<='7')play(+ev.key-1);
+ if(ev.code==='KeyU')$('decree').click();
+});
+window.addEventListener('resize',()=>{if(G)cards()});
+volume();start();
+</script>
+</body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Маменька, сдавай! — карточный спор за корону</title><meta name="theme-color" content="#0a2421"><link rel="icon" href="data:,"><style>/*STYLE*/</style></head>
+<body>
+<header>
+ <h1><i>@@CROWN@@</i>Маменька, сдавай!</h1>
+ <div class="round" id="round"></div>
+ <nav><button id="sound" title="Звук" aria-label="Включить или выключить звук"></button>
+ <button id="reset" title="Новая партия" aria-label="Новая партия"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg></button>
+ <button id="help" aria-label="Правила игры"><b>?</b><span> Правила</span></button></nav>
+</header>
+<main>
+ <div class="gilt"></div>
+ <div class="ornament top-left">@@VINE@@</div><div class="ornament top-right">@@VINE@@</div>
+ <div class="ornament bot-left">@@VINE@@</div><div class="ornament bot-right">@@VINE@@</div>
+ <section class="actors">
+  <div class="score"><div class="label">Соперник</div><strong>Павел</strong><div class="gems" id="ps"></div></div>
+  <div id="talk">
+   <div id="portrait" title="Потереть парик на удачу" role="button" tabindex="0" aria-label="Потереть парик Павла">@@PAVEL@@</div>
+   <div id="bubble"><div id="who"></div><div id="quote" aria-live="polite"></div></div>
+  </div>
+  <div class="score"><div class="label">Вы</div><strong>Екатерина II</strong><div class="gems" id="cs"></div></div>
+ </section>
+ <section id="edict" aria-live="polite"></section>
+ <section class="table">
+  <div id="stock">
+   <div class="pile"><div class="flipped" id="trump"></div><div class="back"><span>@@CROWN@@</span></div></div>
+   <div class="tag" id="trumpName"></div>
+  </div>
+  <div class="arena">
+   <div class="side"><div id="pCard"></div><div class="tag">Карта Павла</div></div>
+   <span class="versus">✦</span>
+   <div class="side"><div id="cCard"></div><div class="tag">Ваша карта</div></div>
+  </div>
+  <button id="decree" aria-pressed="false" title="Один раз за партию можно забрать взятку любой картой">
+   <span class="seal"><span class="wax"><b>Е<sup>II</sup></b></span></span><strong id="decreeName">Издать указ</strong>
+   <small id="decreeHint">Любая карта бьёт всё<br>1 раз за партию</small>
+  </button>
+ </section>
+ <section id="line" aria-live="polite"><div id="hint"></div><button class="primary" id="next" hidden></button></section>
+ <section id="hand" aria-label="Карты Екатерины"></section>
+ <div class="foot" id="foot"></div>
+</main>
+<dialog id="modal" aria-labelledby="mTitle">
+ <div id="paper">
+ <button id="close" aria-label="Закрыть">×</button>
+ <i class="bigcrown">@@CROWN@@</i><div id="eyebrow"></div><h2 id="mTitle"></h2>
+ <div id="body"></div>
+ <button class="primary" id="ok"></button></div>
+</dialog>
+<noscript>Для игры включите JavaScript в браузере.</noscript>
+<script>/*LOGIC*/</script>
+</body></html>
